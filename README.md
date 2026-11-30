@@ -187,3 +187,8 @@ removed to keep one source of truth for dependency versions.
 ## License
 
 MIT. See `LICENSE`.
+
+## Documentation
+
+- Human guides: [docs/README.md](docs/README.md)
+- Agent guide: [AGENTS.md](AGENTS.md) and [docs/agents/architecture.md](docs/agents/architecture.md)
