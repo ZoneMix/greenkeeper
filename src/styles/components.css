@@ -145,3 +145,22 @@ dialog.sheet::backdrop { background: var(--backdrop); }
 .row-title.link { color: var(--fg); text-align: left; font-size: 1.0625rem; font-weight: 560; text-decoration-color: transparent; }
 .row-title.link:hover { text-decoration-color: var(--accent); }
 .row.is-done .row-title.link { color: var(--muted); }
+
+/* installed-app pieces: update prompt, offline badge, saved-data notice */
+.toast-region {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: grid; justify-items: center;
+  padding: 0 1rem max(1rem, env(safe-area-inset-bottom)); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; max-width: min(34rem, 100%);
+  padding: 0.75rem 0.75rem 0.75rem 1.15rem; border: 1px solid var(--edge); border-radius: var(--radius-lg);
+  background: var(--surface-warm); color: var(--fg); box-shadow: var(--shadow-lift);
+}
+.toast > .ico { color: var(--accent); }
+.toast p { margin: 0; flex: 1 1 14rem; }
+.toast-actions { display: flex; gap: 0.5rem; align-items: center; margin-left: auto; }
+.net-status { align-self: center; }
+.saved-data:not(:empty) { padding-top: 1.5rem; }
+@media (max-width: 860px) { .net-status { margin-left: auto; } .net-status + .theme-btn { margin-left: 0; } }
+/* Phones: the badge drops below the nav rather than pushing the theme button to a new line. */
+@media (max-width: 520px) { .net-status { order: 4; margin-left: 0; } .net-status + .theme-btn { margin-left: auto; } }

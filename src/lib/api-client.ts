@@ -25,6 +25,7 @@ import type {
   ShoppingItem,
   WeatherResponse,
 } from './domain/types';
+import { recordApiRead } from './pwa/saved-data';
 
 export class ApiClientError extends Error {
   readonly status: number;
@@ -44,18 +45,36 @@ function isErrorBody(value: unknown): value is ApiErrorBody {
   return typeof value === 'object' && value !== null && 'error' in value && typeof value.error === 'object';
 }
 
+const isOffline = (): boolean => typeof navigator !== 'undefined' && navigator.onLine === false;
+
+/** Why a request never got an answer. Writes are never queued, so say plainly that nothing was saved. */
+export function networkErrorMessage(method: string, offline: boolean): string {
+  const isRead = method === 'GET';
+  if (offline) {
+    return isRead
+      ? "You're offline and this hasn't been saved on this device yet. Reconnect and try again."
+      : "You're offline, so this change was not saved. Try again when you're back online.";
+  }
+  return isRead
+    ? 'Could not reach Greenkeeper. Check that the app is running.'
+    : 'Could not reach Greenkeeper, so this change was not saved. Check that the app is running and try again.';
+}
+
 async function request<T>(url: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  const method = init?.method ?? 'GET';
   let response: Response;
   try {
     response = await fetch(url, {
-      method: init?.method ?? 'GET',
+      method,
       headers: init?.body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: init?.body === undefined ? undefined : JSON.stringify(init.body),
       cache: 'no-store',
     });
   } catch {
-    throw new ApiClientError(0, 'network_error', 'Could not reach Greenkeeper. Check that the app is running.');
+    throw new ApiClientError(0, 'network_error', networkErrorMessage(method, isOffline()));
   }
+  // The service worker marks reads it answered from its saved copies.
+  if (method === 'GET') recordApiRead(url, response.headers);
   const json: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     if (isErrorBody(json)) {

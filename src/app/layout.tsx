@@ -9,22 +9,28 @@ import '@/styles/motion.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SavedDataNotice } from '@/components/pwa/SavedDataNotice';
+import { UpdatePrompt } from '@/components/pwa/UpdatePrompt';
 import { Icon } from '@/components/ui/Icon';
 import { THEME_INIT_SCRIPT } from '@/components/layout/ThemeToggle';
 import { ANNOUNCER_ID } from '@/lib/announce';
 import { LOCATION_LABEL, USDA_ZONE } from '@/lib/domain/constants';
 import { SEASON_RANGE_SHORT } from '@/lib/domain/season';
+import { APP_DESCRIPTION, APP_NAME, THEME_COLORS } from '@/lib/pwa/brand';
 
 export const metadata: Metadata = {
   title: { default: 'Greenkeeper', template: '%s · Greenkeeper' },
-  description: `Organic, kid- and pet-safe lawn care planner for ${LOCATION_LABEL} (USDA Zone ${USDA_ZONE}).`,
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: 'default' },
+  other: { 'apple-mobile-web-app-capable': 'yes' },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    // Mirrors --bg in src/styles/tokens.css (day / night).
-    { media: '(prefers-color-scheme: light)', color: '#f6f0e4' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1511' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.day },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.night },
   ],
 };
 
@@ -38,9 +44,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <UpdatePrompt />
         <SiteHeader />
         <main id="main" tabIndex={-1}>
-          <div className="shell">{children}</div>
+          <div className="shell">
+            <SavedDataNotice />
+            {children}
+          </div>
         </main>
         <div id={ANNOUNCER_ID} className="sr-only" role="status" aria-live="polite" />
         <footer className="site">

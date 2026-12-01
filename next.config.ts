@@ -20,7 +20,15 @@ const SECURITY_HEADERS = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ] as const;
 
+const SERVICE_WORKER_HEADERS = [
+  { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+  { key: 'Cache-Control', value: 'no-cache' },
+  { key: 'Service-Worker-Allowed', value: '/' },
+  { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'" },
+] as const;
+
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   // better-sqlite3 is a native addon; keep it out of the server bundle.
   serverExternalPackages: ['better-sqlite3'],
@@ -38,7 +46,10 @@ const nextConfig: NextConfig = {
     ],
   }),
   async headers() {
-    return [{ source: '/:path*', headers: [...SECURITY_HEADERS] }];
+    return [
+      { source: '/:path*', headers: [...SECURITY_HEADERS] },
+      { source: '/sw.js', headers: [...SERVICE_WORKER_HEADERS] },
+    ];
   },
 };
 

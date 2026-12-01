@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { USDA_ZONE } from '@/lib/domain/constants';
+import { ConnectionStatus } from '../pwa/ConnectionStatus';
 import { Icon } from '../ui/Icon';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -34,6 +35,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <ConnectionStatus />
         <ThemeToggle />
       </div>
     </header>

@@ -53,3 +53,7 @@ next-env.d.ts
 # test output
 /test-results/
 /playwright-report/
+
+# generated service worker (pnpm build:sw) and side-by-side builds (NEXT_DIST_DIR)
+/public/sw.js
+/.next-*/

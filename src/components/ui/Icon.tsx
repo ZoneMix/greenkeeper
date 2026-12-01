@@ -33,6 +33,7 @@ const PATHS = {
   child: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-5 3h10m-5 0v5m0 0-3 6m3-6 3 6',
   refresh: 'M20 11a8 8 0 0 0-14.8-3.5M4 4v4h4m-4 5a8 8 0 0 0 14.8 3.5M20 20v-4h-4',
   sparkle: 'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6',
+  offline: 'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7ZM4 4l16 16',
 } as const;
 
 export type IconName = keyof typeof PATHS;
