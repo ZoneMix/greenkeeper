@@ -19,7 +19,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 ## Judgment
 
-- The committed example yard stays a public stand-in. Keep street addresses, home coordinates, and private notes out of tracked files and out of GitHub issues. The failure is a commit or issue that names the owner's house. Public issues live on GitHub at `ZoneMix/greenkeeper`.
+- The committed example yard stays a public stand-in. Keep street addresses, home coordinates, and private notes out of tracked files and out of issues. The failure is a commit or issue that names the owner's house. Public issues and pull requests live on GitHub at `ZoneMix/greenkeeper`, mirrored from Gitea `zonemix/greenkeeper`.
 - New status UI needs an icon, words, and a cue besides color. Warnings use a dashed border. Controls stay keyboard-reachable, and a finished mutation is announced with `announce()`. The failure is an overdue day shown only as a red fill, or a save that changes the screen with no status text.
 - Do not move `scheduled_date` because the forecast looks wet or dry. Weather copy is advice. The failure is a season plan that rewrites task dates from Open-Meteo.
 - Product and season notes that are not already in the catalog: `.claude/skills/product-lookup/SKILL.md` and `.claude/skills/lawn-season/SKILL.md`.
