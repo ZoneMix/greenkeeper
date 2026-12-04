@@ -1,7 +1,6 @@
 // Zone 4b cool-season template. Dates are month-day so any year can be
-// planned. Follows .claude/skills/lawn-season: corn gluten is the only pre-emergent,
-// fall (early September) is the main seeding window, and no pre-emergent lands within
-// six weeks before an overseeding in the same zone.
+// planned. Corn gluten is the only pre-emergent, early September is the main
+// seeding window, and no pre-emergent lands within six weeks before overseeding.
 
 import type { TaskCategory, Zone } from '@/lib/domain/types';
 import { YARD } from '@/lib/domain/yard-config';

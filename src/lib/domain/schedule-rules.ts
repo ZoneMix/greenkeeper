@@ -1,5 +1,5 @@
 // Agronomy checks over a schedule. Pure functions: they flag problems, they never
-// move tasks. Rules come from .claude/skills/lawn-season.
+// move tasks.
 
 import { daysBetween } from './dates';
 import { isInSeason, SEASON_RANGE_LONG } from './season';

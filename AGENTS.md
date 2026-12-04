@@ -1,24 +1,31 @@
-# Greenkeeper Agent Guide
+# Greenkeeper
 
-Open-source Next.js 16 + TypeScript + SQLite organic lawn-care planner configured by a yard JSON file (MIT). Read `node_modules/next/dist/docs/` before using unfamiliar Next.js 16 APIs (for example, `error.tsx` uses `unstable_retry`).
+Next.js 16, TypeScript, and SQLite. Requires Node 22+. Read `node_modules/next/dist/docs/` before using an unfamiliar Next.js 16 API. The failure is guessing an error-page prop: `src/app/error.tsx` takes `unstable_retry`.
 
-## Context Pointers
+## Setup
 
-- **Layering, yard config resolution, schema migrations, and seeding**: read `docs/agents/architecture.md`.
-- **Human setup and yard config guide**: `README.md`, `docs/README.md`.
-- **Issue tracking**: `docs/agents/issue-tracker.md`.
+```bash
+pnpm install
+pnpm dev
+```
 
-## Hard Invariants
+Yard config, scripts, and backups: `README.md`.
 
-- **Public repo hygiene**: Keep personal addresses, coordinates, and private notes strictly out of tracked files (`personal/` and `config/greenkeeper.config.json` stay gitignored).
-- **Organic and kid/pet-safe only**: Enforce `organic = 1` and `kid_safe = 1` everywhere (`productCreateSchema`, `requireEligibleProduct`, shopping generator). Flag legacy unsafe rows rather than deleting them.
-- **Layering**: `route handler -> service -> repository`. Keep routes thin; keep SQL in `src/server/repositories/`; validate inputs with strict Zod schemas (`src/lib/domain/schemas.ts`) and return errors through `AppError` / `handle()`.
-- **Additive schema migrations only**: Never drop or rename columns on existing tables (`src/server/db/migrations.ts`). Add a fixture case in `tests/unit/migrations.test.ts` for every schema bump.
-- **Accessibility**: Never convey state by color alone (pair icon + text + dashed warning borders). Keep controls keyboard-reachable, respect `prefers-reduced-motion`, use `aria-disabled` on busy buttons, and announce results via `announce()`.
-- **pnpm only**: Use `pnpm` (no npm lockfile). Keep `@playwright/test` pinned to `1.63.0`. Use `useToday()` client-side instead of render-time dates.
-
-## Verification
+## Verify
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
+
+## Judgment
+
+- The committed example yard stays a public stand-in. Keep street addresses, home coordinates, and private notes out of tracked files and out of GitHub issues. The failure is a commit or issue that names the owner's house. Public issues live on GitHub at `ZoneMix/greenkeeper`.
+- New status UI needs an icon, words, and a cue besides color. Warnings use a dashed border. Controls stay keyboard-reachable, and a finished mutation is announced with `announce()`. The failure is an overdue day shown only as a red fill, or a save that changes the screen with no status text.
+- Do not move `scheduled_date` because the forecast looks wet or dry. Weather copy is advice. The failure is a season plan that rewrites task dates from Open-Meteo.
+- Product and season notes that are not already in the catalog: `.claude/skills/product-lookup/SKILL.md` and `.claude/skills/lawn-season/SKILL.md`.
+
+Enforced by `tests/unit/repo-hygiene.test.ts`: pnpm only, `@playwright/test` at 1.63.0, `personal/` and `config/greenkeeper.config.json` gitignored.
+Enforced by `tests/unit/migrations-additive.test.ts`: schema migrations do not drop or rename tables or columns.
+Enforced by `tests/unit/boundaries.test.ts`: SQL stays in the data layer, routes use `handle()`, client components do not read today's clock.
+Enforced by `tests/unit/a11y-invariants.test.ts`: reduced motion, dashed warnings, icon plus words on status, `aria-disabled` on busy buttons.
+Enforced by `productCreateSchema`, `requireEligibleProduct`, and `listUnsafeProductsInUse`: organic and kid/pet-safe only, and in-use legacy unsafe rows are flagged rather than deleted (`tests/unit/validation.test.ts`, `tests/unit/unsafe-products.test.ts`, `tests/api/tasks.test.ts`).
