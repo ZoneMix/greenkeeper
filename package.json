@@ -12,7 +12,7 @@
     "dev": "next dev",
     "build": "node scripts/build-sw.mjs && next build",
     "start": "next start",
-    "lint": "eslint --max-warnings=0",
+    "lint": "bash scripts/suppression-ratchet.sh && eslint --max-warnings=0",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json",
     "test": "vitest run",
     "test:watch": "vitest",
