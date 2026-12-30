@@ -22,3 +22,5 @@ Open-source Next.js 16 + TypeScript + SQLite organic lawn-care planner configure
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
+
+The pre-push hook runs the checks listed in `.githooks/pre-push`. Turn it on once per clone: `git config core.hooksPath .githooks`
